@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siteq8.github.io/CSCC-2-2026/sitemap.xml

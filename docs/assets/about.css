@@ -1,0 +1,66 @@
+/* The page about the register. It shares the colours and type of the register itself. */
+:root { color-scheme: light; }
+.strip { justify-content: space-between; padding-block: 10px !important; font-size: .9375rem; }
+.strip a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.strip a:hover { text-decoration: underline; }
+.strip nav { display: flex; gap: 24px; }
+.top > .open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 72px; padding-block: clamp(28px, 5vw, 64px); align-items: center; }
+.open h1 { font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.2; letter-spacing: -.015em; max-width: 18em; }
+[lang='ar'] .open h1 { letter-spacing: 0; line-height: 1.45; }
+.open p { color: var(--on-panel-2); font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 54ch; margin-block: 16px 26px; }
+.open > svg { width: clamp(150px, 20vw, 260px); height: auto; }
+.btn.light { background: var(--on-panel); color: var(--panel); border-color: var(--on-panel); min-height: 48px; padding-inline: 24px; }
+.top > .film { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 16px; padding-block: 0 clamp(32px, 5vw, 56px); }
+.film video { grid-column: 1 / -1; width: 100%; height: auto; display: block; border-radius: var(--r); background: #0b0f12; }
+.film figcaption { color: var(--on-panel-2); font-size: .9375rem; max-width: 76ch; align-self: center; }
+.film button { width: 44px; height: 44px; border: 1px solid var(--panel-line); border-radius: var(--r); background: none; display: grid; place-items: center; }
+.film button::before { content: ''; border-block: 7px solid transparent; border-left: 12px solid currentColor; margin-left: 3px; }
+.film button.on::before { width: 11px; height: 14px; border: 0; border-inline: 3.5px solid currentColor; margin: 0; }
+.story { padding-block: 0 72px; }
+.story section { padding-top: clamp(44px, 6vw, 80px); }
+.story h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); max-width: 26em; }
+.story section > p { color: var(--ink-2); max-width: 68ch; margin-top: 8px; }
+.story .small { font-size: .875rem; }
+.scroll { overflow-x: auto; margin-top: 24px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); }
+.dates { border-collapse: collapse; width: 100%; min-width: 760px; }
+.dates th, .dates td { padding: 9px 4px; text-align: center; border-top: 1px solid var(--line); font-weight: 400; }
+.dates thead th { border-top: 0; color: var(--ink-2); font-size: .875rem; }
+.dates th:first-child { text-align: start; padding-inline: 20px 12px; white-space: nowrap; }
+.dates tbody th span { font-weight: 500; margin-inline-start: 8px; }
+.dates bdi { color: var(--ink-3); display: inline-block; min-width: 4.2em; }
+.dates i { display: block; width: 14px; height: 14px; border-radius: 3px; background: var(--time); margin: auto; }
+.dates .sum { font-weight: 600; padding-inline: 12px 20px; }
+.dates .long { color: var(--ink-3); }
+.dates tfoot :is(th, td) { font-weight: 600; border-top-color: var(--line-2); }
+.new { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.new th, .new td { text-align: start; vertical-align: top; padding: 14px 0; padding-inline-end: 32px; border-top: 1px solid var(--line); width: 34%; }
+.new thead th { border-top: 0; padding-block: 4px 10px; }
+.new tbody th { font-weight: 600; width: 32%; }
+.new td:nth-child(2) { color: var(--ink-3); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 72px; }
+.pair :is(ol, ul) { margin: 14px 0 0; padding: 0; list-style-position: outside; }
+.pair ol { padding-inline-start: 1.4em; }
+.pair li { padding-block: 7px; }
+.pair ul li { border-top: 1px solid var(--line); padding-block: 11px; }
+.pair p { margin-top: 8px; }
+@media (max-width: 720px) {
+  .top > .open { grid-template-columns: minmax(0, 1fr); }
+  .open > svg { display: none; }
+  .dates { min-width: 0; font-size: .875rem; table-layout: fixed; }
+  .dates th, .dates td { padding: 8px 0; }
+  .dates th:first-child { white-space: normal; padding-inline: 12px 6px; width: 38%; }
+  .dates bdi { display: block; min-width: 0; font-size: .8125rem; }
+  [lang='ar'] .dates bdi { text-align: right; }
+  .dates tbody th span { margin: 0; }
+  .dates i { width: 9px; height: 9px; border-radius: 2px; }
+  .dates .sum { padding-inline: 4px 10px; width: 15%; }
+  .dates thead th, .dates tfoot td { font-size: .75rem; }
+  .dates thead th:nth-child(3n + 2):not(:first-child), .dates thead th:nth-child(3n):not(:first-child) { color: transparent; }
+  .new thead { position: absolute; clip-path: inset(50%); }
+  .new, .new tbody, .new tr, .new :is(th, td), .new tbody th { display: block; width: auto; }
+  .new tr { border-top: 1px solid var(--line); padding-block: 14px; }
+  .new :is(th, td) { border: 0; padding: 2px 0; }
+  .new td { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); }
+  .new td::before { content: attr(data-k); font-weight: 600; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
