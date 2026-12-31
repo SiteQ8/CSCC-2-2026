@@ -1,0 +1,25 @@
+// ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 for each subdomain. Our own mapping, the same one Rawshan uses for the
+// ECC subdomain underneath, so the two tools agree. 2-13 has no ECC subdomain and was mapped for this register.
+export const crosswalk = {
+  '1-1': { iso: ['A.5.1'], csf: ['GV.OC', 'GV.SC', 'GV.RM'] },
+  '1-2': { iso: ['A.5.7'], csf: ['GV.RM', 'ID.RA'] },
+  '1-3': { iso: ['A.5.8'], csf: ['ID.RA', 'PR.PS'] },
+  '1-4': { iso: ['A.5.35', 'A.5.36'], csf: ['GV.OV', 'ID.IM'] },
+  '1-5': { iso: ['A.6.1', 'A.6.2', 'A.6.4', 'A.6.5', 'A.6.6'], csf: ['PR.AT', 'GV.RR'] },
+  '2-1': { iso: ['A.5.9', 'A.5.10', 'A.5.11', 'A.5.12', 'A.5.13'], csf: ['ID.AM'] },
+  '2-2': { iso: ['A.5.15', 'A.5.16', 'A.5.17', 'A.5.18', 'A.8.2', 'A.8.3', 'A.8.5'], csf: ['PR.AA'] },
+  '2-3': { iso: ['A.8.1', 'A.8.7', 'A.8.9', 'A.8.19'], csf: ['PR.PS', 'DE.CM'] },
+  '2-4': { iso: ['A.8.20', 'A.8.21', 'A.8.22'], csf: ['PR.IR', 'PR.AA'] },
+  '2-5': { iso: ['A.6.7', 'A.8.1'], csf: ['PR.AA', 'PR.DS'] },
+  '2-6': { iso: ['A.5.12', 'A.8.10', 'A.8.11', 'A.8.12'], csf: ['PR.DS'] },
+  '2-7': { iso: ['A.8.24'], csf: ['PR.DS'] },
+  '2-8': { iso: ['A.8.13', 'A.8.14'], csf: ['PR.DS', 'RC.RP'] },
+  '2-9': { iso: ['A.8.8'], csf: ['ID.RA', 'PR.PS'] },
+  '2-10': { iso: ['A.8.8', 'A.8.29'], csf: ['ID.RA', 'ID.IM'] },
+  '2-11': { iso: ['A.8.15', 'A.8.16'], csf: ['DE.CM', 'DE.AE'] },
+  '2-12': { iso: ['A.8.25', 'A.8.26', 'A.8.28'], csf: ['PR.PS'] },
+  '2-13': { iso: ['A.8.25', 'A.8.26'], csf: ['PR.PS'] },
+  '3-1': { iso: ['A.5.29', 'A.5.30', 'A.8.14'], csf: ['RC.RP', 'PR.IR', 'GV.OC'] },
+  '4-1': { iso: ['A.5.19', 'A.5.20', 'A.5.21', 'A.5.22'], csf: ['GV.SC'] },
+  '4-2': { iso: ['A.5.23'], csf: ['GV.SC', 'PR.DS'] },
+};

@@ -1,0 +1,20 @@
+{
+  "name": "cscc-2-2026",
+  "version": "1.0.0",
+  "description": "A bilingual register for Saudi Arabia's Critical Systems Cybersecurity Controls (CSCC-2:2026): 86 requirements for each system, the evidence for each, every deadline on a calendar, and an MCP server.",
+  "type": "module",
+  "bin": { "cscc": "mcp/server.mjs" },
+  "files": ["mcp/", "docs/assets/core.js", "docs/data/bundle.json", "NOTICE.md"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "mcp": "node mcp/server.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["saudi-arabia", "nca", "cscc", "critical-systems", "cybersecurity-controls", "compliance", "ecc", "iso27001", "nist-csf", "mcp", "arabic"],
+  "author": "Ali AlEnezi",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/SiteQ8/CSCC-2-2026.git" },
+  "homepage": "https://siteq8.github.io/CSCC-2-2026/"
+}

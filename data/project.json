@@ -1,0 +1,9 @@
+{
+  "name_en": "CSCC-2:2026 Toolkit",
+  "name_ar": "أداة ضوابط الأنظمة الحساسة",
+  "owner": "SiteQ8",
+  "repo": "CSCC-2-2026",
+  "site": "https://siteq8.github.io/CSCC-2-2026/",
+  "version": "1.0.0",
+  "framework": "CSCC-2:2026"
+}
