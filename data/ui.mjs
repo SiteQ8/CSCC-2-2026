@@ -38,6 +38,10 @@ export const ui = {
 
   firstTitle: ['Start with your first critical system', 'ابدأ بأول نظام حساس لديك'],
   firstText: ['The criteria for a critical system are on Haseen, the NCA portal. Add a system that meets them, then answer its 86 requirements.', 'معايير النظام الحساس منشورة في بوابة حصين التابعة للهيئة، فأضف نظاما تنطبق عليه ثم أجب عن متطلباته وعددها 86.'],
+  readTitle: ['The {n} requirements, to read first', 'اقرأ المتطلبات قبل أن تبدأ، وعددها {n}'],
+  readText: ['They stand in {d} domains and {s} subdomains. Open any of them to read what it asks for.', 'تتوزع على {d} مكونات رئيسية و{s} مكونا فرعيا، فافتح أيا منها لتقرأ ما يطلبه.'],
+  planTitle: ['What repeats, and how often', 'ما الذي يتكرر ومتى'],
+  planText: ['The controls repeat {n} tasks at a stated interval. Add a system and each gets its own date.', 'تكرر الضوابط {n} مهمة في مدد محددة، فأضف نظاما ليصبح لكل منها موعد.'],
   example: ['Open an example', 'افتح مثالا'],
   exampleOn: ['This is an invented organisation. Your own answers are untouched, and nothing you change here is saved.', 'هذه جهة مختلقة، وإجاباتك أنت باقية كما هي، ولا يحفظ ما تغيره هنا.'],
   exampleOff: ['Close the example', 'أغلق المثال'],

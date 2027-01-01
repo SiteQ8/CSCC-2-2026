@@ -94,6 +94,22 @@ main { padding-block: 28px 72px; }
 .first h2 { font-size: 1.6rem; }
 .first p { color: var(--ink-2); }
 .first .acts { margin-top: 10px; }
+.read { margin-top: 36px; }
+.read > h2 { font-size: 1.35rem; }
+.read > p { margin: 4px 0 16px; color: var(--ink-2); }
+.read > .sheet:has(details) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 44px; padding: 8px 22px 22px; }
+.read h3 { margin-top: 22px; padding-bottom: 8px; font-size: 1rem; }
+.read details { border-top: 1px solid var(--line); }
+.read summary { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; min-height: 46px; padding-block: 10px; cursor: pointer; list-style: none; }
+.read summary::-webkit-details-marker { display: none; }
+.read summary bdi { text-align: start; display: inline-block; min-width: 2.9em; color: var(--ink-3); }
+.read summary b { font-weight: 600; }
+.read summary:hover span { text-decoration: underline; text-underline-offset: .25em; }
+.read details[open] summary { font-weight: 600; }
+.read li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); padding-block: 8px; }
+.read li bdi { justify-self: start; color: var(--ink-3); font-size: .875rem; padding-top: .1em; }
+.read li:last-child { padding-bottom: 18px; }
+.read small { display: block; color: var(--ink-3); font-size: .875rem; }
 
 /* 86 cells, one for each requirement */
 .stand { padding: 20px 22px; margin-bottom: 24px; }

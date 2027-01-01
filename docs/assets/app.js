@@ -79,6 +79,20 @@ function paintSystems() {
 }
 const needSystem = () => `<div class="sheet first"><h2>${esc(t('firstTitle'))}</h2><p>${esc(t('firstText'))}</p><div class="acts"><button type="button" class="btn main" data-act="add">${esc(t('addSystem'))}</button><button type="button" class="btn" data-act="example">${esc(t('example'))}</button></div></div>`;
 
+// what can be read before there is a system to answer for
+function toRead() {
+  const block = (d) => `<div><h3>${esc(pick(d))}</h3>${B.subdomains.filter((s) => s.id.startsWith(`${d.id}-`)).map((s) => {
+    const list = B.controls.filter((c) => c.subdomain === s.id);
+    return `<details><summary><span>${num(s.id)} ${esc(pick(s))}</span><b>${list.length}</b></summary><ul>${list.map((c) => `<li><bdi>${c.id}</bdi><p>${esc(pick(c))}</p></li>`).join('')}</ul></details>`;
+  }).join('')}</div>`;
+  const of = (id) => B.domains.filter((d) => id.includes(d.id)).map(block).join('');
+  return `<section class="read"><h2>${esc(t('readTitle', { n: B.controls.length }))}</h2><p>${esc(t('readText', { d: B.domains.length, s: B.subdomains.length }))}</p><div class="sheet"><div>${of('134')}</div><div>${of('2')}</div></div></section>`;
+}
+function plan() {
+  const two = (d) => core.monthsFor(d, 'internet') !== core.monthsFor(d, 'internal');
+  return `<section class="read"><h2>${esc(t('planTitle'))}</h2><p>${esc(t('planText', { n: B.duties.length }))}</p><div class="sheet"><table class="tab stack"><thead><tr><th scope="col">${esc(t('dlTask'))}</th><th scope="col">${esc(t('dlEvery'))}</th></tr></thead><tbody>${B.duties.map((d) => `<tr><th scope="row">${esc(pick(d))}<small>${num(d.id)}</small></th><td data-k="${esc(t('dlEvery'))}"><div>${esc(every(core.monthsFor(d, 'internet')))}${two(d) ? `<small>${esc(t('internalShort'))}: ${esc(every(core.monthsFor(d, 'internal')))}</small>` : ''}</div></td></tr>`).join('')}</tbody></table></div></section>`;
+}
+
 /* ---------- the register ---------- */
 const stateOf = (c) => core.holder(c, a, sys()).status[c.id] || 'unset';
 function paintStand() {
@@ -127,14 +141,14 @@ function paintRows() {
 }
 function paintFilters() { $$('#filters button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.filter === filter)); }
 function register(el) {
-  if (!sys()) { el.innerHTML = needSystem(); return; }
+  if (!sys()) { el.innerHTML = needSystem() + toRead(); return; }
   el.innerHTML = `<div class="sheet stand" id="stand"></div><div class="find"><input type="search" id="q" value="${esc(query)}" placeholder="${esc(t('searchHint'))}" aria-label="${esc(t('search'))}"><div class="seg" id="filters" role="group" aria-label="${esc(t('filter'))}">${['all', 'gaps', 'unset', 'dated'].map((f) => `<button type="button" data-filter="${f}">${esc(t(`f.${f}`))}</button>`).join('')}</div></div><div id="rows"></div>`;
   paintFilters(); paintStand(); paintRows();
 }
 
 /* ---------- deadlines ---------- */
 function deadlines(el) {
-  if (!sys()) { el.innerHTML = needSystem(); return; }
+  if (!sys()) { el.innerHTML = needSystem() + plan(); return; }
   const now = today(); const rows = core.schedule(B, a, sys(), now);
   const months = core.yearAhead(rows, now);
   const order = [...rows].sort((x, y) => (x.next ? x.days : 1e6 + x.months) - (y.next ? y.days : 1e6 + y.months));
